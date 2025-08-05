@@ -9,12 +9,11 @@ import com.rw.tsinjo.model.Payment;
 import com.rw.tsinjo.repository.DonationRepository;
 import com.rw.tsinjo.repository.DonorRepository;
 import com.rw.tsinjo.repository.PaymentRepository;
+import java.time.LocalDateTime;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -30,12 +29,12 @@ public class DonationService {
   public void createDonation(DonationForm form) {
     // 1. Appeler l'API Vola pour obtenir les détails du paiement
     //    En utilisant la méthode `getPayment` existante.
-    VolaPayment paymentDetails = volaClient.getPayment(
-        volaApiKey,
-        form.getDonorEmail(),
-        "ORANGE_MONEY", // La pspType est en dur pour l'instant, comme dans votre contrôleur
-        form.getPaymentReference()
-    );
+    VolaPayment paymentDetails =
+        volaClient.getPayment(
+            volaApiKey,
+            form.getDonorEmail(),
+            "ORANGE_MONEY", // La pspType est en dur pour l'instant, comme dans votre contrôleur
+            form.getPaymentReference());
 
     // 2. Créer l'entité Donor avec les informations récupérées
     Donor donor = new Donor();
@@ -60,7 +59,7 @@ public class DonationService {
     donationRepository.save(donation);
   }
 
-  public List<Donation> getAllDonations(){
+  public List<Donation> getAllDonations() {
     return donationRepository.findAll();
   }
 }

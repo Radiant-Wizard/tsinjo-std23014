@@ -2,10 +2,9 @@ package com.rw.tsinjo.service;
 
 import com.rw.tsinjo.model.Help;
 import com.rw.tsinjo.repository.HelpRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -16,4 +15,3 @@ public class HelpService {
     return helpRepository.findAll();
   }
 }
-

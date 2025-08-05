@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tsinjo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: 20px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        h1, h2 { text-align: center; color: #333; }
+        h3 { color: #555; }
+        hr { border: 0; height: 1px; background: #eee; margin: 20px 0; }
+        ul { list-style-type: none; padding: 0; }
+        li { border: 1px solid #eee; margin-bottom: 15px; padding: 10px; border-radius: 5px; }
+        .donation { color: green; }
+        .help { color: red; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Tsinjo</h1>
+    <hr>
+
+    <div th:replace="fragments/donationForm :: donationForm"></div>
+
+    <hr>
+
+    <h2>Historique</h2>
+    <ul>
+        <li th:each="item : ${historyList}">
+            <div th:if="${item.type == 'donation'}" class="donation">
+                <strong><span th:text="'+' + ${item.amount} + 'Ar'"></span></strong>
+                <span th:text="'(' + ${item.paymentStatus} + ', ' + ${item.paymentMethod} + '). '"></span>
+                <span th:text="${#temporals.format(item.date, 'dd/MM/yyyy')}"></span>
+                <span th:text="${item.donorName}"></span> (<span th:text="${item.donorEmail}"></span>).
+            </div>
+            <div th:if="${item.type == 'help'}" class="help">
+                <strong><span th:text="'-' + ${item.amount} + 'Ar'"></span></strong>. Pour
+                <span th:text="${item.beneficiaryName}"></span> (<span th:text="${item.beneficiaryEmail}"></span>).
+                <br>
+                <span th:text="${item.description}"></span>
+            </div>
+        </li>
+    </ul>
+</div>
+</body>
+</html>implementation 'org.springframework.cloud:spring-cloud-starter-openfeign:4.1.1'
